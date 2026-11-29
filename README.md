@@ -5,9 +5,9 @@
 ## 上线状态（2026-11-29）
 
 - 已将阿里云 DNS 中的主域名 A 记录与 `www` CNAME 迁至 GitHub Pages，TTL 为 10 分钟。权威 DNS 和公网 DNS 查询均已返回新配置。
-- 已在浏览器验证两个 HTTP 入口自动前往 `https://xiamimate.com`，并保留查询参数和 `#applications` 锚点。
-- HTTPS 证书尚未签发，因此目前不能把 `https://xiamimate.cn` 或 `https://www.xiamimate.cn` 视为已验收入口；强制 HTTPS 尚未开启。
-- GitHub 域名检查已确认两个域名配置正确、符合 HTTPS 条件。待证书签发后，需开启强制 HTTPS，并再次验证两个 HTTPS 入口。
+- 已在浏览器验证主域名和 `www` 的 HTTP、HTTPS 入口自动前往 `https://xiamimate.com`，并保留查询参数和 `#applications` 锚点。
+- 移除后重新绑定自定义域名，已完成证书签发；证书覆盖 `xiamimate.cn` 与 `www.xiamimate.cn`，两个 HTTPS 地址均通过证书校验并正常响应。
+- GitHub Pages 已开启强制 HTTPS，HTTP 请求会先升级为 HTTPS，再由跳转页面前往主站；无需阿里云服务器。
 
 证书排障参考：[GitHub Pages HTTPS 官方说明](https://docs.github.com/en/pages/getting-started-with-github-pages/securing-your-github-pages-site-with-https)。
 
@@ -21,7 +21,7 @@
 
 ## 部署
 
-GitHub Pages：`main` 分支根目录，自定义域名 `xiamimate.cn`。HTTPS 证书签发后启用强制 HTTPS。
+GitHub Pages：`main` 分支根目录，自定义域名 `xiamimate.cn`，已启用强制 HTTPS。
 
 阿里云 DNS 中仅调整网站记录，保留邮件、域名验证等其他记录：
 
