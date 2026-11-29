@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="https://xiamimate.com/">
+  <title>正在前往虾米伙伴</title>
+  <script>
+    const destination = new URL('https://xiamimate.com/');
+    const projectBase = '/xiamimate-cn-redirect';
+    let path = location.pathname;
+    if (location.hostname === 'cherler.github.io' && (path === projectBase || path.startsWith(projectBase + '/'))) {
+      path = path.slice(projectBase.length) || '/';
+    }
+    destination.pathname = path;
+    destination.search = location.search;
+    destination.hash = location.hash;
+    location.replace(destination.href);
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('continue').href = destination.href;
+    });
+  </script>
+  <noscript><meta http-equiv="refresh" content="0;url=https://xiamimate.com/"></noscript>
+  <style>
+    body { margin: 0; padding: 8vh 24px; font: 16px/1.7 system-ui, sans-serif; color: #172c36; background: #f6fafb; }
+    main { max-width: 36rem; margin: auto; }
+    h1 { font-size: 1.5rem; }
+    a { color: #087c76; text-underline-offset: .2em; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>正在前往虾米伙伴</h1>
+    <p>网站地址为 <a id="continue" href="https://xiamimate.com/">xiamimate.com</a>。</p>
+    <p>如果没有自动跳转，请点击上方链接。</p>
+  </main>
+</body>
+</html>
