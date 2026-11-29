@@ -2,6 +2,15 @@
 
 将 `xiamimate.cn` 与 `www.xiamimate.cn` 的访客引导至 [xiamimate.com](https://xiamimate.com/)。通过 GitHub Pages 托管，无需原阿里云服务器。
 
+## 上线状态（2026-11-29）
+
+- 已将阿里云 DNS 中的主域名 A 记录与 `www` CNAME 迁至 GitHub Pages，TTL 为 10 分钟。权威 DNS 和公网 DNS 查询均已返回新配置。
+- 已在浏览器验证两个 HTTP 入口自动前往 `https://xiamimate.com`，并保留查询参数和 `#applications` 锚点。
+- HTTPS 证书尚未签发，因此目前不能把 `https://xiamimate.cn` 或 `https://www.xiamimate.cn` 视为已验收入口；强制 HTTPS 尚未开启。
+- GitHub 域名检查已确认两个域名配置正确、符合 HTTPS 条件。待证书签发后，需开启强制 HTTPS，并再次验证两个 HTTPS 入口。
+
+证书排障参考：[GitHub Pages HTTPS 官方说明](https://docs.github.com/en/pages/getting-started-with-github-pages/securing-your-github-pages-site-with-https)。
+
 ## 行为
 
 - 浏览器自动前往固定目标 `https://xiamimate.com`，保留原路径、查询参数和页面锚点。
